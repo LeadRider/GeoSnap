@@ -257,8 +257,8 @@ Project: GeoSnap
 🎯 Quick Start
 
 ```bash
-git clone https://github.com/LeadRider/geosnap
-cd geosnap
+git clone https://github.com/LeadRider/GeoSnap
+cd GeoSnap
 pip install -r requirements.txt
 python3 geosnap.py -p 5000
 ```
