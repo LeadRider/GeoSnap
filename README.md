@@ -97,13 +97,13 @@ With Options
 python3 geosnap.py -p 8080
 
 # Auto-start a tunnel
-python3 GeoSnap.py --tunnel ngrok --token YOUR_TOKEN
+python3 geosnap.py --tunnel ngrok --token YOUR_TOKEN
 
 # Select theme directly
-python3 GeoSnap.py --theme dating
+python3 geosnap.py --theme dating
 
 # Show version
-python3 GeoSnap.py -v
+python3 geosnap.py -v
 ```
 
 Arguments
@@ -198,8 +198,8 @@ cloudflared tunnel --url http://localhost:5000
 📁 File Structure
 
 ```
-geosnap/
-├── GeoSnap.py          # Main script
+GeoSnap/
+├── geosnap.py          # Main script
 ├── requirements.txt    # Python dependencies
 ├── templates/          # HTML templates
 │   ├── dating.html
