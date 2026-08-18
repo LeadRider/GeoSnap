@@ -87,14 +87,14 @@ Optional (for tunnels)
 Basic Usage
 
 ```bash
-python3 GeoSnap.py -p 5000
+python3 geosnap.py -p 5000
 ```
 
 With Options
 
 ```bash
 # Specify port
-python3 GeoSnap.py -p 8080
+python3 geosnap.py -p 8080
 
 # Auto-start a tunnel
 python3 GeoSnap.py --tunnel ngrok --token YOUR_TOKEN
