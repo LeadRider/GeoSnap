@@ -51,8 +51,8 @@ This tool is built upon the ideas and code from these amazing open-source projec
 ```bash
 sudo apt update
 sudo apt install python3 python3-pip
-git clone https://github.com/LeadRider/geosnap
-cd geosnap
+git clone https://github.com/LeadRider/GeoSnap
+cd GeoSnap
 pip install -r requirements.txt
 ```
 
@@ -61,8 +61,8 @@ On Termux
 ```bash
 pkg update
 pkg install python
-git clone https://github.com/LeadRider/geosnap
-cd geosnap
+git clone https://github.com/LeadRider/GeoSnap
+cd GeoSnap
 pip install -r requirements.txt
 ```
 
@@ -88,23 +88,23 @@ Optional (for tunnels)
 Basic Usage
 
 ```bash
-python3 geosnap.py -p 5000
+python3 GeoSnap.py -p 5000
 ```
 
 With Options
 
 ```bash
 # Specify port
-python3 geosnap.py -p 8080
+python3 GeoSnap.py -p 8080
 
 # Auto-start a tunnel
-python3 geosnap.py --tunnel ngrok --token YOUR_TOKEN
+python3 GeoSnap.py --tunnel ngrok --token YOUR_TOKEN
 
 # Select theme directly
-python3 geosnap.py --theme dating
+python3 GeoSnap.py --theme dating
 
 # Show version
-python3 geosnap.py -v
+python3 GeoSnap.py -v
 ```
 
 Arguments
@@ -200,7 +200,7 @@ cloudflared tunnel --url http://localhost:5000
 
 ```
 geosnap/
-├── geosnap.py          # Main script
+├── GeoSnap.py          # Main script
 ├── requirements.txt    # Python dependencies
 ├── templates/          # HTML templates
 │   ├── dating.html
