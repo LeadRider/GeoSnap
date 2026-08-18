@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile – GeoSnap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;background:#f0f2f5;min-height:100vh;padding:20px}
+        .container{max-width:600px;margin:0 auto;background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,0.08);padding:32px}
+        .back{display:inline-block;color:#6C63FF;text-decoration:none;font-weight:600;margin-bottom:20px}
+        .back:hover{text-decoration:underline}
+        .profile-header{display:flex;align-items:center;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+        .profile-header img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #6C63FF;background:#e5e7eb}
+        .profile-header .info h2{font-size:24px;font-weight:700;color:#1a1a2e}
+        .profile-header .info p{color:#6b7280;margin-top:4px}
+        .section{margin-bottom:20px}
+        .section h3{font-size:17px;font-weight:700;color:#1a1a2e;border-bottom:2px solid #e5e7eb;padding-bottom:8px;margin-bottom:12px}
+        .section h3 span{color:#6C63FF}
+        table{width:100%;border-collapse:collapse}
+        table td{padding:6px 0;border-bottom:1px solid #f1f3f6}
+        table .label{font-weight:600;color:#4b5563;width:40%}
+        table .value{color:#1a1a2e}
+        .badge{display:inline-block;background:#6C63FF;color:#fff;padding:2px 12px;border-radius:20px;font-size:12px;font-weight:600}
+        .footer{text-align:center;margin-top:24px;border-top:1px solid #e5e7eb;padding-top:16px;font-size:13px;color:#9ca3af}
+        @media(max-width:500px){.profile-header{flex-direction:column;text-align:center}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">← Back to main</a>
+        
+        <div class="profile-header">
+            {% if user.photo_path %}
+                <img src="/captures/{{ user.username }}/{{ user.photo_path.split('/')[-1] }}" alt="{{ user.first_name }}">
+            {% else %}
+                <img src="https://ui-avatars.com/api/?name={{ user.first_name or user.username }}&size=100&background=6C63FF&color=fff" alt="{{ user.first_name }}">
+            {% endif %}
+            <div class="info">
+                <h2>{{ user.first_name or user.username }} <span class="badge">@{{ user.username }}</span></h2>
+                <p>{{ 'Male' if user.gender == 'male' else 'Female' if user.gender == 'female' else 'Not specified' }} · {{ user.date_of_birth or 'Not set' }}</p>
+                <p>🎯 {{ user.purpose or 'Not set' }}</p>
+                {% if user.city %}
+                    <p>📍 {{ user.city }}{% if user.country %}, {{ user.country }}{% endif %}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔐 <span>Personal Data</span></h3>
+            <table>
+                <tr><td class="label">Name</td><td class="value">{{ user.first_name or 'Not set' }}</td></tr>
+                <tr><td class="label">Username</td><td class="value">@{{ user.username }}</td></tr>
+                <tr><td class="label">Email</td><td class="value">{{ user.email }}</td></tr>
+                <tr><td class="label">Gender</td><td class="value">{{ 'Male' if user.gender == 'male' else 'Female' if user.gender == 'female' else 'Not specified' }}</td></tr>
+                <tr><td class="label">Date of Birth</td><td class="value">{{ user.date_of_birth or 'Not set' }}</td></tr>
+                <tr><td class="label">Purpose</td><td class="value">{{ user.purpose or 'Not set' }}</td></tr>
+                <tr><td class="label">City</td><td class="value">{{ user.city or 'Not set' }}</td></tr>
+                <tr><td class="label">Registered</td><td class="value">{{ user.created_at[:16] if user.created_at else 'Unknown' }}</td></tr>
+            </table>
+        </div>
+
+        {% if extra %}
+        <div class="section">
+            <h3>💻 <span>Technical Info</span></h3>
+            <table>
+                <tr><td class="label">IP</td><td class="value">{{ extra.ip or 'Unknown' }}</td></tr>
+                <tr><td class="label">Fingerprint</td><td class="value" style="font-size:12px;word-break:break-all;">{{ extra.fingerprint or 'Not collected' }}</td></tr>
+            </table>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Your GeoSnap profile</p>
+        </div>
+    </div>
+</body>
+</html>
