@@ -8,16 +8,6 @@
 
 ---
 
-## 📚 Credits & Inspiration
-
-This tool is built upon the ideas and code from these amazing open-source projects:
-
-- **[Seeker](https://github.com/thewhiteh4t/seeker)** – Geolocation gathering concept
-- **[SayCheese](https://github.com/hangetzzu/saycheese)** – Camera capture technique
-- **[IP-Tracer](https://github.com/rajkumardusad/IP-Tracer)** – IP geolocation
-
----
-
 ## 📌 About
 
 **GeoSnap** is a powerful tool for gathering geolocation, device information, and camera captures through a phishing page with multiple themes. It combines the best features from **Seeker**, **SayCheese**, and **IP-Tracer** into one unified tool with an interactive CLI interface.
