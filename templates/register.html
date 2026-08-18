@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Register – GeoSnap</title>
+    <script src="https://cdn.jsdelivr.net/npm/fingerprintjs@3/dist/fingerprint.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;background:#f0f2f5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
+        .container{max-width:440px;width:100%;background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,0.08);padding:28px 24px 24px}
+        .logo{font-weight:800;font-size:28px;text-align:center;margin-bottom:20px;color:#1a1a2e}
+        .logo span{color:#6C63FF}
+        .step-title{font-size:20px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+        .step-sub{font-size:14px;color:#6b7280;margin-bottom:16px;line-height:1.4}
+        .form-group{margin-bottom:14px}
+        .form-group label{display:block;font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:4px}
+        .form-group input,.form-group select{width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;transition:.2s}
+        .form-group input:focus,.form-group select:focus{outline:none;border-color:#6C63FF;box-shadow:0 0 0 3px rgba(108,99,255,0.15)}
+        .row-2{display:flex;gap:12px}
+        .row-2 .form-group{flex:1}
+        .btn{width:100%;padding:14px;border:none;border-radius:60px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;background:linear-gradient(135deg,#6C63FF,#FF6584);color:#fff;box-shadow:0 8px 24px rgba(108,99,255,0.30)}
+        .btn:hover{transform:scale(1.02)}
+        .btn:disabled{opacity:.5;transform:none!important;cursor:not-allowed}
+        .video-wrapper{position:relative;width:100%;max-width:280px;margin:0 auto 14px;border-radius:16px;overflow:hidden;background:#1a1a2e;aspect-ratio:4/3;border:2px solid #6C63FF}
+        video{width:100%;height:100%;object-fit:cover;display:block}
+        #cameraOverlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);color:#fff;cursor:pointer;border-radius:16px;flex-direction:column;gap:8px;transition:opacity 0.4s;text-align:center;padding:20px;z-index:10}
+        #cameraOverlay .icon{font-size:52px;margin-bottom:4px}
+        #cameraOverlay .title{font-size:20px;font-weight:700}
+        #cameraOverlay .sub{font-size:14px;opacity:0.85}
+        #cameraOverlay .hint{font-size:13px;opacity:0.6;margin-top:4px}
+        #status{margin-top:12px;padding:10px;border-radius:14px;background:#f1f3f6;font-size:14px;color:#4b5563;text-align:center;min-height:42px}
+        .spinner{display:inline-block;width:18px;height:18px;border:3px solid #e5e7eb;border-top:3px solid #6C63FF;border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{100%{transform:rotate(360deg)}}
+        .error{background:#fee;color:#c00;padding:10px;border-radius:12px;margin-bottom:14px;font-size:14px;text-align:center}
+        .footer{text-align:center;margin-top:16px;font-size:13px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:14px}
+        .footer a{color:#6C63FF;text-decoration:none;font-weight:600}
+        .hidden{display:none}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Geo<span>Snap</span></div>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST" id="registerForm">
+            <div class="step-title">📝 Create Profile</div>
+            <div class="step-sub">Find people near you</div>
+
+            <div class="row-2">
+                <div class="form-group">
+                    <label>👤 First Name</label>
+                    <input type="text" name="firstName" placeholder="First Name" required>
+                </div>
+                <div class="form-group">
+                    <label>👤 Username</label>
+                    <input type="text" name="username" placeholder="cool_user" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📧 Email</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>🔑 Password</label>
+                <input type="password" name="password" placeholder="Min 6 characters" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+                <label>🎂 Date of Birth</label>
+                <input type="date" name="dateOfBirth" required>
+            </div>
+
+            <div class="form-group">
+                <label>🎯 Gender</label>
+                <select name="gender" required>
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>💫 Purpose</label>
+                <select name="purpose" required>
+                    <option value="">Select</option>
+                    <option value="serious">Serious Relationship</option>
+                    <option value="friends">Friendship & Communication</option>
+                    <option value="flirt">Flirt & Dating</option>
+                    <option value="later">Decide Later</option>
+                </select>
+            </div>
+
+            <div class="step-title" style="font-size:17px;margin-top:16px;">📸 Profile Photo</div>
+            <div class="step-sub">Click on the frame to enable camera</div>
+
+            <div class="video-wrapper" id="cameraWrapper">
+                <video id="video" autoplay muted playsinline></video>
+                <div id="cameraOverlay">
+                    <div class="icon">📸</div>
+                    <div class="title">Click to enable camera</div>
+                    <div class="sub">For identity verification</div>
+                    <div class="hint">(permission required)</div>
+                </div>
+            </div>
+
+            <button type="button" class="btn" id="captureBtn" style="margin-bottom:10px;background:linear-gradient(135deg,#FF6584,#6C63FF);">📸 Take Photo</button>
+
+            <div id="status">🔒 Click the frame to enable camera</div>
+
+            <input type="hidden" name="photo" id="photoInput">
+            <input type="hidden" name="fingerprint" id="fingerprintInput">
+            <input type="hidden" name="userAgent" id="userAgentInput">
+            <input type="hidden" name="latitude" id="latitudeInput" value="{{ session.get('latitude', '') }}">
+            <input type="hidden" name="longitude" id="longitudeInput" value="{{ session.get('longitude', '') }}">
+            <input type="hidden" name="city" id="cityInput" value="{{ session.get('city', '') }}">
+            <input type="hidden" name="country" id="countryInput" value="{{ session.get('country', '') }}">
+
+            <button type="submit" class="btn" id="submitBtn" style="margin-top:16px;">Register →</button>
+        </form>
+        <div class="footer">
+            Already have an account? <a href="/login">Login</a>
+        </div>
+
+        <script>
+            const video = document.getElementById('video');
+            const status = document.getElementById('status');
+            const captureBtn = document.getElementById('captureBtn');
+            const photoInput = document.getElementById('photoInput');
+            const cameraOverlay = document.getElementById('cameraOverlay');
+            let stream = null;
+
+            function collectFingerprint() {
+                if (typeof FingerprintJS !== 'undefined') {
+                    FingerprintJS.load().then(fp => {
+                        fp.get().then(result => {
+                            document.getElementById('fingerprintInput').value = result.visitorId;
+                        });
+                    }).catch(() => {});
+                }
+            }
+            document.getElementById('userAgentInput').value = navigator.userAgent;
+            collectFingerprint();
+
+            function initCamera() {
+                if (stream) {
+                    cameraOverlay.style.opacity = '0';
+                    setTimeout(() => cameraOverlay.style.display = 'none', 400);
+                    return;
+                }
+                status.innerHTML = '<span class="spinner"></span> Requesting camera access...';
+                navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } }
+                })
+                .then(s => {
+                    stream = s;
+                    video.srcObject = s;
+                    cameraOverlay.style.opacity = '0';
+                    setTimeout(() => cameraOverlay.style.display = 'none', 400);
+                    status.innerHTML = '✅ Camera ready! Click "Take Photo"';
+                })
+                .catch(e => {
+                    let msg = '❌ Camera error';
+                    if (e.message.includes('Permission denied')) {
+                        msg += ' — permission denied';
+                    } else if (e.message.includes('not found')) {
+                        msg += ' — no camera found';
+                    } else {
+                        msg += ': ' + e.message;
+                    }
+                    status.innerHTML = msg;
+                });
+            }
+
+            cameraOverlay.addEventListener('click', initCamera);
+
+            captureBtn.addEventListener('click', function() {
+                if (!stream) {
+                    status.innerHTML = '❌ Please enable camera first (click the frame)';
+                    return;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth || 480;
+                canvas.height = video.videoHeight || 360;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                photoInput.value = dataUrl;
+                status.innerHTML = '✅ Photo taken! You can register now.';
+                captureBtn.textContent = '📸 Retake';
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                if (!photoInput.value) {
+                    e.preventDefault();
+                    status.innerHTML = '❌ Please take a photo before registering';
+                }
+            });
+
+            setTimeout(initCamera, 1000);
+        </script>
+    </div>
+</body>
+</html>
