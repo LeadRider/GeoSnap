@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – GeoSnap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;background:#f0f2f5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+        .container{max-width:400px;width:100%;background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,0.08);padding:40px 30px}
+        .logo{font-weight:800;font-size:32px;text-align:center;margin-bottom:30px;color:#1a1a2e}
+        .logo span{color:#6C63FF}
+        .form-group{margin-bottom:20px}
+        .form-group label{display:block;font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:6px}
+        .form-group input{width:100%;padding:12px 16px;border:1px solid #d1d5db;border-radius:14px;font-size:16px;font-family:inherit;transition:.2s}
+        .form-group input:focus{outline:none;border-color:#6C63FF;box-shadow:0 0 0 3px rgba(108,99,255,0.15)}
+        .btn{width:100%;padding:14px;border:none;border-radius:60px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;background:linear-gradient(135deg,#6C63FF,#FF6584);color:#fff;box-shadow:0 8px 24px rgba(108,99,255,0.30)}
+        .btn:hover{transform:scale(1.02)}
+        .error{background:#fee;color:#c00;padding:12px;border-radius:12px;margin-bottom:16px;font-size:14px;text-align:center}
+        .footer{text-align:center;margin-top:20px;font-size:14px;color:#6b7280}
+        .footer a{color:#6C63FF;text-decoration:none;font-weight:600}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Geo<span>Snap</span></div>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <div class="footer">
+            No account? <a href="/register">Register</a>
+        </div>
+    </div>
+</body>
+</html>
