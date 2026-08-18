@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GeoSnap – People Near You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;background:#f0f2f5;min-height:100vh;padding:20px}
+        .header{max-width:1200px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:16px 24px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+        .logo{font-weight:800;font-size:24px;color:#1a1a2e}
+        .logo span{color:#6C63FF}
+        .header-actions{display:flex;gap:12px;align-items:center}
+        .header-actions a{color:#6b7280;text-decoration:none;font-weight:500;padding:8px 16px;border-radius:12px;transition:.2s}
+        .header-actions a:hover{background:#f0f2f5}
+        .header-actions .profile-link{background:#6C63FF;color:#fff}
+        .header-actions .profile-link:hover{background:#5a52d9}
+        .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+        .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.06);transition:.3s}
+        .card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.10)}
+        .card img{width:100%;height:260px;object-fit:cover}
+        .card-body{padding:16px 20px 20px}
+        .card-body h3{font-size:20px;font-weight:700;color:#1a1a2e}
+        .card-body .age{color:#6b7280;font-weight:500}
+        .card-body .purpose{display:inline-block;margin-top:6px;background:#f0efff;color:#6C63FF;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+        .card-body .city{color:#6b7280;font-size:14px;margin-top:6px}
+        .card-body .desc{color:#4b5563;font-size:14px;margin-top:8px;line-height:1.5}
+        .empty{text-align:center;padding:60px 20px;color:#6b7280;font-size:18px;grid-column:1/-1}
+        @media(max-width:600px){.header{flex-direction:column;gap:12px;text-align:center}.grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Geo<span>Snap</span></div>
+        <div class="header-actions">
+            <span style="color:#4b5563;font-weight:500;">Hi, {{ user.first_name or user.username }}!</span>
+            <a href="/profile" class="profile-link">My Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    <div class="grid">
+        {% if profiles %}
+            {% for p in profiles %}
+            <div class="card">
+                <img src="{{ p.photo_url }}" alt="{{ p.name }}">
+                <div class="card-body">
+                    <h3>{{ p.name }} <span class="age">{{ p.age }}</span></h3>
+                    <span class="purpose">{{ p.purpose }}</span>
+                    <div class="city">📍 {{ p.city }}</div>
+                    <p class="desc">{{ p.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">😕 No profiles yet. Check back later!</div>
+        {% endif %}
+    </div>
+</body>
+</html>
