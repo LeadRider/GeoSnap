@@ -1,4 +1,3 @@
-```markdown
 # 🚀 GeoSnap
 
 **Advanced Geolocation, Device Information & Camera Capture Tool**
