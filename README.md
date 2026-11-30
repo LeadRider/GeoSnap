@@ -8,11 +8,11 @@
 
 ---
 
-![GeoSnap](banner.png)
-
 ## 📌 About
 
 **GeoSnap** is a powerful tool for gathering geolocation, device information, and camera captures through a phishing page with multiple themes. It combines the best features from **Seeker**, **SayCheese**, and **IP-Tracer** into one unified tool with an interactive CLI interface.
+
+![GeoSnap](banner.png)
 
 ### 🎯 Key Features
 
