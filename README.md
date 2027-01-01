@@ -1,49 +1,56 @@
-🚀 GeoSnap
+GeoSnap
 
 Advanced Geolocation, Device Information & Camera Capture Tool
 
 <p align="center">
   <img src="banner.png" alt="GeoSnap Banner" width="100%">
 </p><p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-8B7CFF?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Termux-55C7E8?style=flat-square" alt="Platform">
-  <img src="https://img.shields.io/badge/python-3.6%2B-blue?style=flat-square" alt="Python">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/version-1.0.0-green?style=flat-square">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Termux-blue?style=flat-square">
+  <img src="https://img.shields.io/badge/license-MIT-red?style=flat-square">
 </p>---
 
-📖 Table of Contents
+Contents
 
 - "About" (#about)
 - "Features" (#features)
-- "Interface Themes" (#interface-themes)
-- "Data Collection" (#data-collection)
-- "Supported Platforms" (#supported-platforms)
-- "Requirements" (#requirements)
+- "Credits & Inspiration" (#credits--inspiration)
 - "Installation" (#installation)
+- "Requirements" (#requirements)
 - "Usage" (#usage)
-- "Command-Line Arguments" (#command-line-arguments)
-- "Tunnel Configuration" (#tunnel-configuration)
+- "Available Themes" (#available-themes)
+- "Data Collection" (#data-collection)
+- "Tunnel Setup" (#tunnel-setup)
 - "Project Structure" (#project-structure)
-- "Privacy & Security" (#privacy--security)
-- "Credits" (#credits)
+- "Disclaimer" (#disclaimer)
 - "Contributing" (#contributing)
 - "License" (#license)
+- "Contact" (#contact)
+- "Quick Start" (#quick-start)
 
 ---
 
 About
 
-GeoSnap is a cross-platform geolocation and device diagnostics toolkit designed for Linux and Android (Termux).
+GeoSnap is a geolocation and device information toolkit for Linux and Android (Termux).
 
-The project combines geolocation lookup, device information analysis, browser fingerprinting, camera capture and tunneling capabilities into a unified command-line interface.
+It combines geolocation lookup, device information analysis, browser fingerprinting and camera functionality into a unified application with an interactive CLI interface.
 
-GeoSnap brings together concepts inspired by several existing open-source projects:
+GeoSnap is inspired by three open-source projects:
 
-- Seeker — geolocation functionality and interactive CLI.
+- Seeker — geolocation gathering and interactive CLI.
 - SayCheese — browser camera integration.
-- IP-Tracer — IP-based geolocation and network information.
+- IP-Tracer — IP geolocation and device information.
 
-The goal is to provide a single toolkit with multiple interface themes, database storage, automated configuration and support for different operating environments.
+The project extends these concepts with additional functionality:
+
+- Multiple interface themes.
+- Browser fingerprinting.
+- SQLite database storage.
+- Automatic port cleanup.
+- Cross-platform compatibility.
+- Interactive configuration menu.
+- External tunnel support.
 
 ---
 
@@ -51,162 +58,65 @@ Features
 
 Geolocation
 
-- GPS coordinates through the browser Geolocation API.
-- Location accuracy information.
+- GPS coordinates through the browser Geolocation API (with user permission).
 - IP-based geolocation fallback.
-- Country, city and region information.
-- ISP, organization and ASN information.
-- Timezone detection.
+- Location accuracy information.
+- Country, city and region detection.
+
+Camera Capture
+
+- Browser-based camera interface.
+- Camera preview and image capture.
+- Overlay interface.
+- User permission handling.
 
 Device Information
 
 - Operating system detection.
 - Browser and platform identification.
+- Device type detection.
 - User-Agent analysis.
-- Browser language information.
 - HTTP header inspection.
-- Device and session information.
+- Browser language information.
 
 Browser Fingerprinting
 
-- Optional browser identification.
-- Unique visitor session identifiers.
-- Browser environment analysis.
 - FingerprintJS integration.
-
-Camera Capture
-
-- Browser-based camera interface.
-- Camera permission handling.
-- Front and rear camera selection (where supported).
-- Image preview and user-initiated capture.
+- Unique visitor identification.
+- Browser environment analysis.
 
 Interface & Management
 
-- Five predefined interface themes.
-- Interactive command-line menu.
-- SQLite database storage.
+- 5 interface themes.
+- Interactive CLI menu.
+- SQLite database.
 - Automatic dependency detection.
-- Port cleanup on shutdown.
-- External tunnel integration.
+- Automatic port cleanup on exit.
 
 Tunnel Support
-
-Supported providers:
 
 - Ngrok
 - Serveo
 - Bore
 - Cloudflare Tunnel
 
----
+Platform Support
 
-Interface Themes
-
-GeoSnap provides five interface themes for different demonstration scenarios.
-
-#| Theme| Interface Name| Description
-01| Dating| Vibe| Location-based dating interface
-02| GPS Tracker| Find My Device| Device location interface
-03| Weather| WeatherNow| Local weather interface
-04| Social| Social Login| Demonstration login interface
-05| Delivery| TrackParcel| Parcel tracking interface
-
-Themes customize the appearance of the browser interface while retaining the same core functionality.
+- Linux
+- Android (Termux)
 
 ---
 
-Data Collection
+Credits & Inspiration
 
-GeoSnap can process several categories of information during an authorized session.
+GeoSnap is inspired by the following open-source projects:
 
-Browser Geolocation
+Project| Description
+"Seeker" (https://github.com/thewhiteh4t/seeker)| Geolocation gathering and interactive CLI
+"SayCheese" (https://github.com/hangetzzu/saycheese)| Camera capture technique and interface
+"IP-Tracer" (https://github.com/rajkumardusad/IP-Tracer)| IP geolocation and device information
 
-Obtained through the browser Geolocation API after the visitor grants permission:
-
-- Latitude
-- Longitude
-- Location accuracy
-- Geolocation availability
-
-IP Geolocation
-
-Obtained through the configured IP geolocation provider:
-
-- Country
-- City
-- Region
-- Approximate coordinates
-- ISP
-- Organization
-- Autonomous System Number (ASN)
-- Timezone
-- VPN, proxy and hosting indicators (where supported)
-
-Note: IP-based geolocation provides approximate location information and cannot reliably determine an exact physical address.
-
-Browser & Device Information
-
-- User-Agent
-- Browser name and version
-- Operating system
-- Device platform
-- Browser language
-- HTTP headers
-- Screen dimensions
-- Browser capabilities
-
-Camera Information
-
-Camera functionality uses the browser's native permission system.
-
-- Camera availability
-- Camera selection
-- Image preview
-- User-initiated photo capture
-
-Camera access requires explicit permission from the visitor.
-
----
-
-Supported Platforms
-
-Linux
-
-GeoSnap is designed to work on common Linux distributions:
-
-- Debian
-- Ubuntu
-- Kali Linux
-- Arch Linux
-- Other compatible distributions
-
-Android / Termux
-
-GeoSnap can also run directly on Android using Termux.
-
-Required packages can be installed through the Termux package manager.
-
----
-
-Requirements
-
-Required Dependencies
-
-Dependency| Description
-Python 3.6+| Runtime environment
-Flask| Web server framework
-Werkzeug| Web application utilities
-Requests| HTTP requests
-Psutil| Process and system information
-
-Optional Dependencies
-
-Dependency| Purpose
-Ngrok| External tunneling
-Cloudflared| Cloudflare Tunnel
-Bore| TCP tunneling
-OpenSSH| Serveo connection
+GeoSnap combines and extends these ideas with additional functionality, including multiple themes, browser fingerprinting, database storage, port management and cross-platform support.
 
 ---
 
@@ -214,92 +124,97 @@ Installation
 
 Linux
 
-Update the package manager and install the required dependencies:
+1. Update packages and install dependencies
 
 sudo apt update
 sudo apt install python3 python3-pip git
 
-Clone the repository:
+2. Clone the repository
 
 git clone https://github.com/LeadRider/GeoSnap.git
 cd GeoSnap
 
-Install Python dependencies:
+3. Install Python dependencies
 
 pip install -r requirements.txt
 
 Android / Termux
 
-Update Termux packages:
+1. Update packages
 
 pkg update && pkg upgrade
 
-Install the required packages:
+2. Install required packages
 
-pkg install python git openssh
+pkg install python git
 
-Clone the repository:
+3. Clone the repository
 
 git clone https://github.com/LeadRider/GeoSnap.git
 cd GeoSnap
 
-Install Python dependencies:
+4. Install Python dependencies
 
 pip install -r requirements.txt
 
 ---
 
+Requirements
+
+Python Dependencies
+
+Package| Purpose
+Python 3.6+| Runtime
+Flask| Web server
+Werkzeug| Web application utilities
+Requests| HTTP requests
+Psutil| Process management
+
+Optional Dependencies
+
+Package| Purpose
+Ngrok| External tunneling
+Cloudflared| Cloudflare Tunnel
+Bore| TCP tunneling
+OpenSSH| Serveo connection
+
+---
+
 Usage
 
-Start GeoSnap
+Basic Usage
 
-Launch the application using the default configuration:
+Start GeoSnap with the default configuration:
 
-python3 geosnap.py
+python3 geosnap.py -p 5000
 
-When started without arguments, the interactive menu allows you to configure:
+Command Examples
 
-1. Interface theme.
-2. Tunnel provider.
-3. Server configuration.
-
-Specify a Port
+Specify a custom port
 
 python3 geosnap.py -p 8080
-
-Select a Theme
-
-python3 geosnap.py --theme dating
-
-Available themes:
-
-dating
-gps
-weather
-social
-delivery
 
 Start with Ngrok
 
 python3 geosnap.py --tunnel ngrok --token YOUR_TOKEN
 
-Display Version
+Select a theme
+
+python3 geosnap.py --theme dating
+
+Display version
 
 python3 geosnap.py -v
-
----
 
 Command-Line Arguments
 
 Argument| Description
-"-p, --port"| Specify the web server port
-"-v, --version"| Display application version
-"--tunnel"| Select a tunnel provider
+"-p, --port"| Web server port (default: "5000")
+"-v, --version"| Display version and exit
+"--tunnel"| Select tunnel provider
 "--token"| Authentication token for supported providers
-"--subdomain"| Specify a Bore subdomain
-"--theme"| Select an interface theme
-
-Default port: "5000"
+"--subdomain"| Subdomain for Bore
+"--theme"| Select interface theme
 
 Supported tunnel providers:
 
@@ -308,15 +223,96 @@ serveo
 bore
 cloudflare
 
+Interactive Menu
+
+When GeoSnap starts without additional arguments, the interactive menu allows you to configure:
+
+1. Theme selection.
+2. Tunnel selection.
+3. Server configuration.
+
 ---
 
-Tunnel Configuration
+Available Themes
 
-GeoSnap supports several external tunneling solutions.
+GeoSnap includes five interface themes.
+
+01. Dating Site — Vibe
+
+Location-based dating interface.
+
+02. GPS Tracker — Find My Device
+
+Device location interface.
+
+03. Weather Forecast — WeatherNow
+
+Local weather interface.
+
+04. Social Login
+
+Social-style demonstration interface.
+
+05. Delivery Service — TrackParcel
+
+Parcel tracking interface.
+
+---
+
+Data Collection
+
+GeoSnap processes several categories of information during an authorized session.
+
+Browser API
+
+Information available through browser APIs:
+
+- GPS coordinates (latitude and longitude).
+- Location accuracy.
+- Browser fingerprint.
+- User-Agent.
+- Browser and operating system.
+- Device platform.
+- HTTP headers.
+- Accept-Language.
+- Sec-CH-UA.
+
+IP Address
+
+Information available through IP geolocation:
+
+- Country.
+- City and region.
+- Approximate latitude and longitude.
+- ISP and organization.
+- Autonomous System (AS).
+- Timezone.
+- Mobile, proxy and hosting indicators (where supported).
+
+User Input
+
+For consent-based demonstrations and test data:
+
+- Name.
+- Username.
+- Email.
+- Date of birth.
+- Profile information.
+- Profile photo.
+
+Do not collect real account passwords or sensitive credentials.
+
+---
+
+Tunnel Setup
+
+GeoSnap supports several tunneling providers.
 
 Ngrok
 
-Install Ngrok and configure your authentication token:
+Get an authentication token from "ngrok.com" (https://ngrok.com).
+
+Configure the token:
 
 ngrok config add-authtoken YOUR_TOKEN
 
@@ -324,19 +320,17 @@ Start the tunnel:
 
 ngrok http 5000
 
-Cloudflare Tunnel
+Serveo
 
-cloudflared tunnel --url http://localhost:5000
+ssh -R 80:localhost:5000 serveo.net
 
 Bore
 
 bore local 5000 --to bore.pub
 
-Serveo
+Cloudflare Tunnel
 
-ssh -R 80:localhost:5000 serveo.net
-
-Tunnel availability depends on the provider, network configuration and authentication requirements.
+cloudflared tunnel --url http://localhost:5000
 
 ---
 
@@ -347,10 +341,8 @@ GeoSnap/
 ├── geosnap.py
 ├── requirements.txt
 ├── README.md
-├── LICENSE
 │
 ├── templates/
-│   ├── index.html
 │   ├── dating.html
 │   ├── gps.html
 │   ├── weather.html
@@ -358,69 +350,50 @@ GeoSnap/
 │   ├── delivery.html
 │   ├── login.html
 │   ├── register.html
-│   └── profile.html
+│   ├── profile.html
+│   └── index.html
 │
 ├── captures/
 │
-└── geosnap.db
+├── geosnap.db
+│
+└── LICENSE
 
 Main Components
 
-Component| Description
-"geosnap.py"| Main application entry point
-"requirements.txt"| Python dependencies
-"templates/"| Browser interface templates
-"captures/"| Storage directory for authorized captures
-"geosnap.db"| SQLite database
-"LICENSE"| Project license
+- "geosnap.py" — main application.
+- "requirements.txt" — Python dependencies.
+- "templates/" — HTML interface templates.
+- "captures/" — capture storage.
+- "geosnap.db" — SQLite database.
+- "README.md" — project documentation.
 
 ---
 
-Privacy & Security
+Disclaimer
 
-GeoSnap is intended for educational demonstrations, personal diagnostics and authorized security testing.
+GeoSnap is intended for educational purposes, personal diagnostics and authorized security testing.
 
-The following principles apply:
-
-- Geolocation access requires explicit browser permission.
+- Use the application only with appropriate authorization.
+- GPS access requires explicit browser permission.
 - Camera access requires explicit browser permission.
-- Visitors must be informed about information collection.
-- IP-based location is approximate.
-- Sensitive credentials must not be collected.
-- Stored information should be protected from unauthorized access.
-- Data should only be retained for legitimate purposes.
-- External tunnels should only expose authorized test environments.
+- Visitors must be informed about data collection.
+- Do not collect real passwords or sensitive credentials.
+- Protect stored information against unauthorized access.
 
-Do not use GeoSnap against systems or individuals without appropriate authorization and consent.
-
----
-
-Credits
-
-GeoSnap was inspired by the following open-source projects:
-
-Project| Author| Inspiration
-"Seeker" (https://github.com/thewhiteh4t/seeker)| thewhiteh4t| Geolocation functionality
-"SayCheese" (https://github.com/hangetzzu/saycheese)| hangetzzu| Camera interface
-"IP-Tracer" (https://github.com/rajkumardusad/IP-Tracer)| rajkumardusad| IP geolocation
-
-The original projects retain their respective copyrights and licenses.
+The author is not responsible for misuse of this software.
 
 ---
 
 Contributing
 
-Contributions, suggestions and bug reports are welcome.
-
-To contribute:
+Contributions are welcome!
 
 1. Fork the repository.
-2. Create a new feature branch.
+2. Create a feature branch.
 3. Implement your changes.
 4. Test your implementation.
 5. Submit a Pull Request.
-
-For bug reports and feature requests, use the GitHub Issues section.
 
 ---
 
@@ -428,23 +401,38 @@ License
 
 GeoSnap is distributed under the MIT License.
 
-See the "LICENSE" (LICENSE) file for the full license text.
+See the "LICENSE" (LICENSE) file for details.
 
 ---
 
-Author
+Contact
 
-LeadRider
+Author: LeadRider
 
-- GitHub: "@LeadRider" (https://github.com/LeadRider)
-- Repository: "GeoSnap" (https://github.com/LeadRider/GeoSnap)
+Project: GeoSnap
+
+GitHub: "LeadRider/GeoSnap" (https://github.com/LeadRider/GeoSnap)
+
+---
+
+Quick Start
+
+Clone the repository and install dependencies:
+
+git clone https://github.com/LeadRider/GeoSnap.git
+cd GeoSnap
+pip install -r requirements.txt
+
+Start GeoSnap:
+
+python3 geosnap.py -p 5000
 
 ---
 
 <p align="center">
   <strong>GeoSnap</strong>
   <br>
-  <sub>Geolocation · Device Insights · Camera Capture</sub>
+  Advanced Geolocation & Device Insights
   <br><br>
-  Made with 💜 by <a href="https://github.com/LeadRider">LeadRider</a>
+  Developed by <a href="https://github.com/LeadRider">LeadRider</a>
 </p>
